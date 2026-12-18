@@ -107,7 +107,7 @@ h1 svg:last-child { transform: scaleX(-1) }
   justify-content: center;
   gap: 17px;
 }
-.intro .eyebrow { margin-top: 24px }
+.intro .eyebrow { margin-top: 24px; font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; text-shadow: none }
 .eyebrow::before, .eyebrow::after {
   content: "";
   width: 54px;

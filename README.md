@@ -24,9 +24,17 @@ The draw uses a randomized bipartite matching. Each player has three spots on ea
 
 Run `node --test draw.test.js carols.test.js` with a recent Node.js installation to check the rules and audio rendering.
 
+## Search and sharing
+
+Share [the homepage](https://draw-names.phitechsolutions.com/) to show the public gift exchange card. All metadata is in the initial HTML. The card never includes participant names or results. If the primary domain changes, update the absolute URLs in `index.html`, `robots.txt`, and `sitemap.xml` together.
+
 ## Artwork
 
-The built-in image generator produced both PNG illustrations. The following are the generation prompts.
+The built-in image generator produced both PNG illustrations and the social card. The following are the generation prompts.
+
+### [assets/three-favorites.jpg](assets/three-favorites.jpg)
+
+> Use case: ads-marketing. Make the final share card for the Christmas gift exchange web app. Landscape 1.91:1 wide, 1200 by 630 aspect ratio, edge to edge. Use the supplied white elephant with gifts as the mascot, and match the supplied pine green Christmas village background and illustrated style. Balanced vintage storybook gouache holiday postcard. Giant, bold elegant, perfectly readable warm ivory Georgia-style serif lettering stacked on the left half. First line "Three" and second line "Favorites" with two gold four point glints flanking Three. Below the two lines a smaller gold letterspaced uppercase sans serif caption "GIFT EXCHANGE" with short thin gold rules either side. On the right half a large cheerful white baby elephant in a red Santa hat and scarf sitting among colorful gift boxes, preserve the face, the trunk curled up and all the warmth and texture of the reference. Delicate snow dots and a few stars, tiny forest and cottages at the bottom, one strand of little glowing holiday fairy lights across the very top. Important elements comfortably inside 8% margins. Strong contrast and legibility when viewed as a small thumbnail. No other text, watermarks, borders, logos, buttons, UI or URL.
 
 ### [assets/elephant.png](assets/elephant.png)
 
