@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073523">
+  <title>Three Favorites Gift Exchange · Draw Names</title>
+  <link rel="icon" href="assets/gift.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="draw.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="carols.js" defer></script>
+  <script src="holiday.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="flake" viewBox="0 0 24 24">
+      <path d="M12 2v20M9 4l3 3 3-3M9 20l3-3 3 3M3.34 7l17.32 10M3.57 10.6l4.1-1.1-1.1-4.1m10.86 13.2-1.1-4.1 4.1-1.1M3.34 17 20.66 7M3.57 13.4l4.1 1.1-1.1 4.1m10.86-13.2-1.1 4.1 4.1 1.1"/>
+    </symbol>
+    <symbol id="note" viewBox="0 0 24 24">
+      <path d="M8 18V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/>
+    </symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="home" viewBox="0 0 24 24">
+      <path d="M3 10 12 3l9 7v9a2 2 0 0 1-2 2h-5v-7h-4v7H5a2 2 0 0 1-2-2z"/>
+    </symbol>
+    <symbol id="people" viewBox="0 0 24 24">
+      <circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1c0-3 3-5 7-5s7 2 7 5v1M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5c3 1 4 2.5 4 5"/>
+    </symbol>
+    <symbol id="expand" viewBox="0 0 24 24">
+      <path d="M3 9V4h5M16 4h5v5m0 6v5h-5M8 20H3v-5"/>
+    </symbol>
+    <symbol id="shrink" viewBox="0 0 24 24">
+      <path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/>
+    </symbol>
+    <symbol id="help" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.4"/><path d="M9 9a3 3 0 1 1 5 2.2c-1 .9-2 1.2-2 2.5M12 17v.1"/>
+    </symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3.5-1.4 4.5-3M14 9c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></symbol>
+    <symbol id="spark" viewBox="0 0 40 42">
+      <path fill="currentColor" stroke="none" d="M16 5C18 23 19 23 32 25 19 27 18 28 16 42 14 28 13 27 0 25 13 23 14 22 16 5M33 0l1.5 6L40 8l-5.5 1.5L33 16l-1.5-6.5L26 8l5.5-2z"/>
+    </symbol>
+  </svg>
+
+  <div id="winter" aria-hidden="true" hidden>
+    <div id="twinkles"></div>
+    <div id="snow"></div>
+  </div>
+  <header>
+    <div class="brand"><img src="assets/gift.svg" alt="">Draw Names</div>
+    <nav aria-label="Host controls">
+      <button id="motion" aria-label="Festive animations" aria-pressed="false">
+        <svg class="icon" aria-hidden="true"><use href="#flake"/></svg>
+      </button>
+      <button id="music" aria-haspopup="dialog" aria-label="Christmas music" title="Christmas music">
+        <svg class="icon" aria-hidden="true"><use href="#note"/></svg><span>Music</span>
+      </button>
+      <button id="rules" aria-label="How to play" title="How to play"><svg class="icon" aria-hidden="true"><use href="#help"/></svg><span>How to play</span></button>
+      <button id="fullscreen" title="Enter full screen" aria-label="Enter full screen" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="setup" aria-labelledby="title">
+      <div class="intro">
+        <div>
+          <h1 id="title"><span><svg aria-hidden="true"><use href="#spark"/></svg>Three<svg aria-hidden="true"><use href="#spark"/></svg></span> Favorites</h1>
+          <div class="eyebrow">Gift Exchange</div>
+        </div>
+        <img src="assets/elephant.png" class="elephant" alt="A white elephant in a Santa hat surrounded by presents">
+      </div>
+      <form class="paper" id="entry">
+        <h2>Who’s playing?<img class="holly" src="assets/holly.svg" alt=""></h2>
+        <p id="tip">Enter one household per row.<br>Separate names with commas.</p>
+        <div id="households"></div>
+        <template id="row">
+          <div class="row">
+            <svg class="icon" aria-hidden="true"><use href="#home"/></svg>
+            <input type="text" autocomplete="off" aria-describedby="tip" spellcheck="false" enterkeyhint="next">
+            <button type="button"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+          </div>
+        </template>
+        <button type="button" id="add"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg>Add household</button>
+        <div class="totals" role="status">
+          <span><svg class="icon" aria-hidden="true"><use href="#people"/></svg><span id="count"></span></span>
+          <span><svg class="icon" aria-hidden="true"><use href="#home"/></svg><span id="homes"></span></span>
+        </div>
+        <p id="error" role="alert"></p>
+        <button class="primary" type="submit">Start drawing <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button class="text" id="sample" type="button"><svg class="icon" aria-hidden="true"><use href="#shuffle"/></svg><span>Try sample names</span></button>
+      </form>
+    </section>
+
+    <section id="live" aria-labelledby="turn" hidden>
+      <div class="stage">
+        <div class="eyebrow" id="progress"></div>
+        <h1 id="turn"></h1>
+        <div id="cards"></div>
+        <button class="primary" id="advance"><span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <div class="controls">
+          <button id="back">Previous person</button>
+          <button id="stop">End draw</button>
+        </div>
+      </div>
+      <aside class="paper" id="tally" aria-labelledby="tally-title">
+        <div class="tally-heading">
+          <h2 id="tally-title">Live tally</h2>
+          <span id="gift-count" role="status"></span>
+        </div>
+        <progress id="gift-progress" aria-label="Gifts revealed"></progress>
+        <div class="switch" role="group" aria-label="Group results">
+          <button id="by-giver" aria-pressed="true">By giver</button>
+          <button id="by-recipient" aria-pressed="false">By recipient</button>
+        </div>
+        <div class="tally-list" tabindex="0" role="region" aria-label="Revealed matches">
+          <p id="empty-tally">The first name you draw will appear here.</p>
+          <table id="matches" hidden>
+            <thead><tr><th scope="col"></th><th scope="col"></th><th scope="col">Gifts</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </aside>
+    </section>
+
+    <section class="paper" id="results" aria-labelledby="complete" hidden>
+      <h2 id="complete" tabindex="-1">All gifts matched!<img class="holly" src="assets/holly.svg" alt=""></h2>
+      <p>Everyone gives three gifts and receives three.</p>
+      <table>
+        <thead><tr><th scope="col">Giver</th><th scope="col">Gives to</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <button class="primary" id="restart">Back to setup</button>
+      <button class="text" id="review">Review last turn</button>
+    </section>
+    <div class="visually-hidden" role="status" id="announcement"></div>
+    <p id="warning" role="status"></p>
+  </main>
+
+  <dialog class="paper" id="player" aria-labelledby="music-title">
+    <button class="dismiss" aria-label="Close music player"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <h2 id="music-title">Christmas music</h2>
+    <p>Choose a carol to play in the background.</p>
+    <div id="playlist"></div>
+    <label class="level">Volume <input id="volume" type="range" min="0" max="100" value="30"></label>
+    <label class="repeat"><input id="repeat" type="checkbox">Repeat selected carol</label>
+    <p id="music-status" role="status"></p>
+    <button class="primary dismiss">Done</button>
+  </dialog>
+  <dialog class="paper" id="instructions" aria-labelledby="how">
+    <button class="dismiss" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <h2 id="how">How to play</h2>
+    <ol>
+      <li><strong>Bring three gifts.</strong> Each player brings three of their favorite things to give away.</li>
+      <li><strong>Group your players.</strong> Put housemates on one row and solo players on their own rows. Use last initials for shared names.</li>
+      <li><strong>Start the draw.</strong> Each name goes in the bag three times. We shuffle the order and match everyone in advance. Nobody draws themselves, a housemate or the same person twice.</li>
+      <li><strong>Share this screen.</strong> On each turn, reveal three names one at a time. Hand out the gifts, then move to the next giver. Everyone takes one turn.</li>
+    </ol>
+    <button class="primary dismiss">Got it</button>
+  </dialog>
+  <dialog class="paper" id="confirm" aria-labelledby="question">
+    <h2 id="question">End this draw?</h2>
+    <p>You’ll keep the names and households. The current matches will be lost.</p>
+    <button id="end" class="primary">End draw</button>
+    <button class="text dismiss" autofocus>Cancel</button>
+  </dialog>
+  <noscript>Enable JavaScript to draw names.</noscript>
+</body>
+</html>
