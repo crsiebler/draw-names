@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://draw-names.phitechsolutions.com/sitemap.xml
