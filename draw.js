@@ -119,4 +119,36 @@ function advanceDraw(position, furthest, turnCount) {
   }
 }
 
-if (typeof module !== 'undefined') module.exports = { readGroup, makeDraw, tallyResults, advanceDraw }
+// Verify the persisted graph without drawing again or trusting derived counts.
+function restoreDraw(saved) {
+  const invalid = () => { throw new Error('Invalid saved draw') }
+  if (!saved || typeof saved !== 'object') invalid()
+  const { rows, turns, position, furthest } = saved
+  if (!Array.isArray(rows) || !rows.every(value => typeof value === 'string' && !/[\r\n]/.test(value))) invalid()
+  if (!Array.isArray(turns) || !Number.isSafeInteger(position) || !Number.isSafeInteger(furthest) ||
+      position < 0 || position > furthest || furthest > turns.length * 4 ||
+      (position < furthest && position % 4 !== 3)) invalid()
+
+  if (turns.length) {
+    const group = readGroup(rows)
+    validateGroup(group)
+    if (group.length !== turns.length) invalid()
+    const homes = new Map(group.map(({ name, home }) => [name, home]))
+    const givers = new Set()
+    const received = new Map()
+    for (const turn of turns) {
+      if (!turn || !homes.has(turn.giver) || givers.has(turn.giver)) invalid()
+      givers.add(turn.giver)
+      if (!Array.isArray(turn.recipients) || turn.recipients.length !== 3 ||
+          new Set(turn.recipients).size !== 3) invalid()
+      for (const name of turn.recipients) {
+        if (!homes.has(name) || homes.get(name) === homes.get(turn.giver)) invalid()
+        received.set(name, (received.get(name) || 0) + 1)
+      }
+    }
+    if (group.some(({ name }) => received.get(name) !== 3)) invalid()
+  }
+  return { rows, turns, position, furthest }
+}
+
+if (typeof module !== 'undefined') module.exports = { restoreDraw, readGroup, makeDraw, tallyResults, advanceDraw }

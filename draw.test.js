@@ -132,3 +132,37 @@ test('random inputs change both giving order and pairings', () => {
   assert.notDeepEqual(first.map(t => t.giver), second.map(t => t.giver))
   assert.notDeepEqual(matches(first), matches(second))
 })
+
+const { restoreDraw } = require('./draw.js')
+
+test('restore preserves draws, previous turn reviews, results and unfinished entry', () => {
+  const rows = ['Jo', 'Bo', 'Kim', 'Dee']
+  for (const [position, furthest] of [[0,0],[2,2],[3,10],[15,16],[16,16]]) {
+    const saved = { rows, turns: exchange, position, furthest }
+    assert.deepEqual(restoreDraw(JSON.parse(JSON.stringify(saved))), saved)
+  }
+  const draft = { rows: ['Jo, Jo', '', ''], turns: [], position: 0, furthest: 0 }
+  assert.deepEqual(restoreDraw(draft), draft)
+})
+
+test('restore rejects malformed rows, impossible navigation and invalid graphs', () => {
+  const rows = ['A,B','C,D','E,F']
+  const turns = makeDraw(rows)
+  const saved = { rows, turns, position: 3, furthest: 7 }
+  for (const patch of [{rows:[null]}, {rows:['A,B','C,D','E,e']}, {turns:null}, {turns:[null,...turns.slice(1)]},
+    {position:1}, {position:-1}, {position:8}, {furthest:25}, {furthest:7.5}, {position:'3'}]) {
+    assert.throws(() => restoreDraw({ ...saved, ...patch }))
+  }
+  for (const mutate of [
+    t => { t[0].giver = t[1].giver },
+    t => { t[0].recipients[0] = 'unknown' },
+    t => { t[0].recipients[0] = t[0].recipients[1] },
+    t => { t[0].recipients.pop() },
+    t => { t[0].recipients[0] = rows.find(row => row.includes(t[0].giver)).split(',').find(n => n !== t[0].giver) },
+    t => { t[0].recipients[0] = rows.filter(row => !row.includes(t[0].giver)).join(',').split(',').find(n => !t[0].recipients.includes(n)) }
+  ]) {
+    const copy = structuredClone(saved)
+    mutate(copy.turns)
+    assert.throws(() => restoreDraw(copy))
+  }
+})

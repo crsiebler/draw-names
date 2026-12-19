@@ -39,10 +39,13 @@ button {
   border: none;
   cursor: pointer;
   font-weight: 650;
-  transition: background .18s, color .18s, transform .18s, box-shadow .18s;
+  transition: background .18s, color .18s, box-shadow .18s;
 }
 button:focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
-button:active:not(:disabled) { transform: translateY(2px) }
+@media (prefers-reduced-motion: no-preference) {
+  button > :is(span, svg) { transition: translate .09s ease-out }
+  button:active:not(:disabled) > :is(span, svg) { translate: 0 2px }
+}
 .icon {
   width: 1.3em;
   height: 1.3em;
@@ -141,7 +144,7 @@ h2 { justify-content: space-between; font: bold 37px/1.16 var(--serif); letter-s
   padding-left: 16px;
   color: #62806d;
 }
-.row:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px #23634725 }
+.row:focus-within { outline: 2px solid var(--green); outline-offset: 2px; border-color: var(--green); box-shadow: 0 0 0 3px #23634725 }
 .row input {
   flex: 1;
   min-width: 0;
@@ -151,7 +154,7 @@ h2 { justify-content: space-between; font: bold 37px/1.16 var(--serif); letter-s
   background: none;
   color: var(--ink);
 }
-input::placeholder { color: #777b74; opacity: 1 }
+input::placeholder { color: #5a635a; opacity: 1 }
 .row button, button.dismiss:not(.primary) {
   width: 40px;
   height: 40px;
@@ -413,7 +416,7 @@ thead { color: #5a675f; font-size: 14px }
   background: #eee9db;
   margin-bottom: 10px;
 }
-.switch button { flex: 1; border-radius: 8px; min-height: 37px; font-size: 14px }
+.switch button { flex: 1; border-radius: 7px; min-height: 37px; font-size: 14px }
 .switch button[aria-pressed=true] { background: var(--ink); color: white }
 .switch button:focus-visible { outline-color: var(--green) }
 .tally-list { overflow-y: auto; height: clamp(235px, 44svh, 510px); scrollbar-width: thin }
