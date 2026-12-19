@@ -37,7 +37,7 @@ Historical qualification — Node 26.13.1. All 14 tests passed. The previous off
 Independent of React package delivery. Dependency edges below follow data or component ownership. Independent stories can proceed separately once qualified. US-004 owns all combined behavior and recovery. Keep tests with features and protect the original business rules throughout.
 
 ### US-000 — Dependency baseline
-- [ ] Story complete
+- [x] Story complete
 - Priority: 0
 - Depends on: none
 - Requirements: FR-014 and consolidated proposal F. Tooling evidence above describes the original baseline. Approved A–F scope applies. Recheck the version matrix at launch.
@@ -46,13 +46,13 @@ Independent of React package delivery. Dependency edges below follow data or com
 - Review risk: High. Common runtime changes can invalidate every downstream check.
 
 #### Acceptance criteria
-- [ ] Target Node 26.15.1 only. Keep browser execution free of new packages. Verify the existing Node tests under the shared runtime.
-- [ ] Compare the existing full gate against the pinned candidate in isolation before mixing in UI changes. Use the same safe fixtures, preserve strict checks and report pre-existing failures. For new packages use the scaffold smoke checks until the product gate exists.
-- [ ] Where applicable, regenerate only the native lock and verify a clean bun install --frozen-lockfile or npm ci in an isolated checkout. Check declared versus resolved versions, peer compatibility and the project checks listed below. Keep the upgrade independently reversible. No implicit engine, service or production changes.
+- [x] Target Node 26.15.1 only. Keep browser execution free of new packages. Verify the existing Node tests under the shared runtime.
+- [x] Compare the existing full gate against the pinned candidate in isolation before mixing in UI changes. Use the same safe fixtures, preserve strict checks and report pre-existing failures. For new packages use the scaffold smoke checks until the product gate exists.
+- [x] Where applicable, regenerate only the native lock and verify a clean bun install --frozen-lockfile or npm ci in an isolated checkout. Check declared versus resolved versions, peer compatibility and the project checks listed below. Keep the upgrade independently reversible. No implicit engine, service or production changes.
 
 
 ### US-001 — Session restoration
-- [ ] Story complete
+- [x] Story complete
 - Priority: 1
 - Depends on: US-000
 - Requirements: APP-009.1
@@ -61,12 +61,12 @@ Independent of React package delivery. Dependency edges below follow data or com
 - Review risk: Routine scoped interaction. Perform staged self-review.
 
 #### Acceptance criteria
-- [ ] Keep a single session model. Validate households, matches, position and furthest reveal before restoration. Keep storage failures visible.
-- [ ] Load valid, malformed and inconsistent sessions and deny storage. Verify safe recovery, unique permitted matches and exactly three gifts per participant.
-- [ ] Add automated coverage for this fixture and run `node --test draw.test.js carols.test.js`. Apply the rendered procedure for visible changes.
+- [x] Keep a single session model. Validate households, matches, position and furthest reveal before restoration. Keep storage failures visible.
+- [x] Load valid, malformed and inconsistent sessions and deny storage. Verify safe recovery, unique permitted matches and exactly three gifts per participant.
+- [x] Add automated coverage for this fixture and run `node --test draw.test.js carols.test.js`. Apply the rendered procedure for visible changes.
 
 ### US-002 — Turn transitions
-- [ ] Story complete
+- [x] Story complete
 - Priority: 2
 - Depends on: US-001
 - Requirements: APP-009.2
@@ -75,12 +75,12 @@ Independent of React package delivery. Dependency edges below follow data or com
 - Review risk: Routine scoped interaction. Perform staged self-review.
 
 #### Acceptance criteria
-- [ ] Coordinate cancellation, lid animation, announcements and tally. Preserve matching rules and previous-turn review.
-- [ ] Advance rapidly then go back during a reveal. Verify no stale announcements, repeat celebration or change of matches on reload.
-- [ ] Add automated coverage for this fixture and run `node --test draw.test.js carols.test.js`. Apply the rendered procedure for visible changes.
+- [x] Coordinate cancellation, lid animation, announcements and tally. Preserve matching rules and previous-turn review.
+- [x] Advance rapidly then go back during a reveal. Verify no stale announcements, repeat celebration or change of matches on reload.
+- [x] Add automated coverage for this fixture and run `node --test draw.test.js carols.test.js`. Apply the rendered procedure for visible changes.
 
 ### US-003 — Host controls
-- [ ] Story complete
+- [x] Story complete
 - Priority: 3
 - Depends on: US-000
 - Requirements: APP-009.3
@@ -89,12 +89,12 @@ Independent of React package delivery. Dependency edges below follow data or com
 - Review risk: Routine scoped interaction. Perform staged self-review.
 
 #### Acceptance criteria
-- [ ] Preserve seasonal identity, motion preference and confirmations. Keep long names readable and active control geometry fixed.
-- [ ] Run sample households with long names, keyboard activation and reduced motion. Verify full results and usable setup after confirmation.
-- [ ] Add automated coverage for this fixture and run `node --test draw.test.js carols.test.js`. Apply the rendered procedure for visible changes.
+- [x] Preserve seasonal identity, motion preference and confirmations. Keep long names readable and active control geometry fixed.
+- [x] Run sample households with long names, keyboard activation and reduced motion. Verify full results and usable setup after confirmation.
+- [x] Add automated coverage for this fixture and run `node --test draw.test.js carols.test.js`. Apply the rendered procedure for visible changes.
 
 ### US-004 — Integrated acceptance
-- [ ] Story complete
+- [x] Story complete
 - Priority: 4
 - Depends on: US-000, US-001, US-002, US-003
 - Requirements: APP-009.1–3, FR-014 and all listed FR and VR criteria
@@ -103,9 +103,9 @@ Independent of React package delivery. Dependency edges below follow data or com
 - Review risk: High due to shared contracts, state integrity or integration. Require independent staged review.
 
 #### Acceptance criteria
-- [ ] Verify all three scenarios end to end with the same candidate and applicable shared requirements. Preserve previous successful flows while exercising the documented failures.
-- [ ] style.css translates the entire active button by 2px. Move the face inside a stable target. Check the focused row without shadows and cancel obsolete reveal timers when motion changes. Repeat the source audit in the running product and assert the specified recovery and interface outcomes.
-- [ ] Run the full gate and rendered procedure below. Require independent integrated review against the confirmed base before scoped local delivery.
+- [x] Verify all three scenarios end to end with the same candidate and applicable shared requirements. Preserve previous successful flows while exercising the documented failures.
+- [x] style.css translates the entire active button by 2px. Move the face inside a stable target. Check the focused row without shadows and cancel obsolete reveal timers when motion changes. Repeat the source audit in the running product and assert the specified recovery and interface outcomes.
+- [x] Run the full gate and rendered procedure below. Require independent integrated review against the confirmed base before scoped local delivery.
 
 ## Verification and coverage
 
