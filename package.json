@@ -1,0 +1,7 @@
+{
+  "name": "draw-names",
+  "private": true,
+  "engines": {
+    "node": "26.x"
+  }
+}
