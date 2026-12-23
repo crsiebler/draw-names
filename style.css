@@ -39,10 +39,13 @@ button {
   border: none;
   cursor: pointer;
   font-weight: 650;
-  transition: background .18s, color .18s, transform .18s, box-shadow .18s;
+  transition: background .18s, color .18s, box-shadow .18s;
 }
 button:focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
-button:active:not(:disabled) { transform: translateY(2px) }
+@media (prefers-reduced-motion: no-preference) {
+  button > :is(span, svg) { transition: translate .09s ease-out }
+  button:active:not(:disabled) > :is(span, svg) { translate: 0 2px }
+}
 .icon {
   width: 1.3em;
   height: 1.3em;
@@ -66,14 +69,18 @@ header {
 .brand img { width: 35px; transform: rotate(-9deg) }
 nav { gap: 24px; font-size: 15px }
 nav button, .controls button { min-height: 42px }
-nav button:hover, .controls button:hover { color: var(--gold) }
+@media (hover: hover) and (pointer: fine) {
+  nav button:hover:not(:disabled, [aria-disabled=true]), .controls button:hover:not(:disabled, [aria-disabled=true]) { color: var(--gold); background: #fff9eb1a }
+}
 #fullscreen {
   width: 42px;
   border-radius: 50%;
   border: 1px solid #fff9eb73;
   background: #fff9eb08;
 }
-#fullscreen:hover { background: #fff9eb1a }
+@media (hover: hover) and (pointer: fine) {
+  #fullscreen:hover:not(:disabled, [aria-disabled=true]) { background: #fff9eb1a }
+}
 main {
   margin: auto;
   width: min(90%, 1030px);
@@ -141,7 +148,7 @@ h2 { justify-content: space-between; font: bold 37px/1.16 var(--serif); letter-s
   padding-left: 16px;
   color: #62806d;
 }
-.row:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px #23634725 }
+.row:focus-within { outline: 2px solid var(--green); outline-offset: 2px; border-color: var(--green); box-shadow: 0 0 0 3px #23634725 }
 .row input {
   flex: 1;
   min-width: 0;
@@ -151,14 +158,16 @@ h2 { justify-content: space-between; font: bold 37px/1.16 var(--serif); letter-s
   background: none;
   color: var(--ink);
 }
-input::placeholder { color: #777b74; opacity: 1 }
-.row button, button.dismiss:not(.primary) {
+input::placeholder { color: #5a635a; opacity: 1 }
+.row button, button.dismiss:not(.primary, .text) {
   width: 40px;
   height: 40px;
   border-radius: 8px;
 }
 .row button { margin-right: 4px }
-.row button:hover, button.dismiss:not(.primary):hover { color: #a71f26; background: #c62d3010 }
+@media (hover: hover) and (pointer: fine) {
+  .row button:hover:not(:disabled, [aria-disabled=true]), button.dismiss:not(.primary, .text):hover:not(:disabled, [aria-disabled=true]) { color: #a71f26; background: #c62d3010 }
+}
 #add {
   color: #235d45;
   margin-top: 11px;
@@ -166,7 +175,9 @@ input::placeholder { color: #777b74; opacity: 1 }
   min-height: 47px;
   font-size: 15px;
 }
-#add:hover { background: #edf1e4; border-color: var(--green) }
+@media (hover: hover) and (pointer: fine) {
+  #add:hover:not(:disabled, [aria-disabled=true]) { background: #edf1e4; border-color: var(--green) }
+}
 .totals {
   justify-content: center;
   gap: 19px;
@@ -186,7 +197,9 @@ input::placeholder { color: #777b74; opacity: 1 }
   min-height: 56px;
   box-shadow: 0 3px 0 #982026;
 }
-.primary:hover { background: #b91e26; box-shadow: 0 3px 0 #81191e, 0 6px 15px #741d1926 }
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover:not(:disabled, [aria-disabled=true]) { background: #b91e26; box-shadow: 0 3px 0 #81191e, 0 6px 15px #741d1926 }
+}
 .primary:focus-visible { outline-color: var(--green) }
 #advance:focus-visible { outline-color: var(--cream) }
 .text {
@@ -195,15 +208,18 @@ input::placeholder { color: #777b74; opacity: 1 }
   min-height: 34px;
   font-size: 14px;
   color: #33634f;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: #33634f88;
+  padding: 6px 12px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: var(--cream);
 }
-.text:hover { color: #092c1d }
+@media (hover: hover) and (pointer: fine) {
+  .text:hover:not(:disabled, [aria-disabled=true]) { background: #edf1e4; color: #092c1d }
+}
 #warning { text-align: center; margin: 25px auto; color: var(--gold) }
 dialog { width: min(92%, 475px); margin: auto }
 dialog::backdrop { background: #001f16bd; backdrop-filter: blur(4px) }
-dialog button.dismiss:not(.primary) { position: absolute; top: 15px; right: 15px }
+dialog button.dismiss:not(.primary, .text) { position: absolute; top: 15px; right: 15px }
 ol { padding-left: 1.25em; margin: 20px 0 26px }
 li { padding-left: 4px; margin-bottom: 12px }
 li::marker, strong { color: var(--ink); font-weight: 700 }
@@ -413,7 +429,7 @@ thead { color: #5a675f; font-size: 14px }
   background: #eee9db;
   margin-bottom: 10px;
 }
-.switch button { flex: 1; border-radius: 8px; min-height: 37px; font-size: 14px }
+.switch button { flex: 1; border-radius: 7px; min-height: 37px; font-size: 14px }
 .switch button[aria-pressed=true] { background: var(--ink); color: white }
 .switch button:focus-visible { outline-color: var(--green) }
 .tally-list { overflow-y: auto; height: clamp(235px, 44svh, 510px); scrollbar-width: thin }
@@ -521,7 +537,9 @@ thead { color: #5a675f; font-size: 14px }
   justify-content: start;
   text-align: left;
 }
-#playlist button:hover { background: #edf1e4 }
+@media (hover: hover) and (pointer: fine) {
+  #playlist button:hover:not(:disabled, [aria-disabled=true]) { background: #edf1e4 }
+}
 #playlist .selected { background: #e4eddf; border-color: var(--green) }
 #playlist .icon { color: var(--red) }
 #player label { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-size: 15px }

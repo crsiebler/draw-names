@@ -5,10 +5,9 @@ const fields = byId('households')
 const advance = byId('advance')
 const storageKey = 'three-favorites-v1'
 const examples = ['Alex, Jamie', 'Taylor, Morgan', 'Casey, Riley']
-let turns = []
+let session = { turns: [], position: 0, furthest: 0 }
 // Each turn has four positions: three covered gifts, then one reveal per step.
-let position = 0
-let furthest = 0
+
 
 function rows() {
   return Array.from(fields.querySelectorAll('input'), input => input.value)
@@ -16,7 +15,7 @@ function rows() {
 
 function save() {
   try {
-    sessionStorage.setItem(storageKey, JSON.stringify({ rows: rows(), turns, position, furthest }))
+    sessionStorage.setItem(storageKey, JSON.stringify({ ...session, rows: rows() }))
     byId('warning').textContent = ''
   } catch {
     byId('warning').textContent = 'This tab can’t save progress. Keep it open and avoid refreshing.'
@@ -89,12 +88,11 @@ byId('sample').onclick = () => {
 byId('entry').onsubmit = event => {
   event.preventDefault()
   try {
-    turns = makeDraw(rows())
+    session = { turns: makeDraw(rows()), position: 0, furthest: 0 }
   } catch (error) {
     byId('error').textContent = error.message
     return
   }
-  position = furthest = 0
   show()
 }
 
@@ -114,6 +112,7 @@ function addMatch(table, person, names) {
 }
 
 function showTally(byRecipient = recipientButton.getAttribute('aria-pressed') === 'true') {
+  const { turns, furthest } = session
   const { total, given, received } = tallyResults(turns, furthest)
   const limit = turns.length * 3
   byId('gift-count').textContent = `${total} of ${limit} gifts`
@@ -140,8 +139,17 @@ giverButton.onclick = () => showTally(false)
 recipientButton.onclick = () => showTally(true)
 
 let revealTimer
+let pendingReveal
+
+function finishReveal() {
+  clearTimeout(revealTimer)
+  const announce = pendingReveal
+  pendingReveal = undefined
+  announce?.()
+}
 
 function showTurn(step) {
+  const { turns, position } = session
   const index = Math.floor(position / 4)
   const revealed = position % 4
   const { giver, recipients } = turns[index]
@@ -178,7 +186,8 @@ function showTurn(step) {
   }
   // Keep the tally and the screen reader announcement in sync with the lid lifting.
   if (step?.opening && celebrateGift(cards.children[revealed - 1], step.finalGift)) {
-    revealTimer = setTimeout(announce, 360)
+    pendingReveal = announce
+    revealTimer = setTimeout(finishReveal, 360)
   } else {
     announce()
   }
@@ -187,12 +196,15 @@ function showTurn(step) {
 
 function showResults() {
   summary.replaceChildren()
-  for (const { giver, recipients } of turns) addMatch(summary, giver, recipients)
+  for (const { giver, recipients } of session.turns) addMatch(summary, giver, recipients)
   byId('complete').focus({ preventScroll: true })
 }
 
 function show(step) {
   clearTimeout(revealTimer)
+  pendingReveal = undefined
+  if (byId('confetti')) stopConfetti()
+  const { turns, position } = session
   const setup = !turns.length
   const complete = !setup && position === turns.length * 4
   byId('setup').hidden = !setup
@@ -203,25 +215,34 @@ function show(step) {
   else if (!setup) showTurn(step)
   save()
   window.scrollTo(0, 0)
+  if (!setup && !complete) {
+    const bounds = advance.getBoundingClientRect()
+    if (bounds.top < 8 || bounds.bottom > innerHeight - 8) {
+      advance.scrollIntoView({ block: 'center', behavior: 'instant' })
+    }
+  }
 }
 
 advance.onclick = () => {
+  const { position, furthest, turns } = session
+  if (position >= turns.length * 4) return
   const step = advanceDraw(position, furthest, turns.length)
-  position = step.position
-  furthest = step.furthest
+  session.position = step.position
+  session.furthest = step.furthest
   show(step)
 }
 byId('back').onclick = () => {
-  position = Math.floor(position / 4) * 4 - 1
+  session.position = Math.floor(session.position / 4) * 4 - 1
   show()
 }
 byId('review').onclick = () => {
-  position--
+  session.position--
   show()
 }
 
 const confirmation = byId('confirm')
 function askToEnd(clear) {
+  finishReveal()
   byId('question').textContent = clear ? 'Clear all names?' : 'End this draw?'
   confirmation.querySelector('p').textContent = clear
     ? 'All household entries will be cleared.'
@@ -229,9 +250,7 @@ function askToEnd(clear) {
   byId('end').textContent = clear ? 'Clear names' : 'End draw'
   byId('end').onclick = () => {
     confirmation.close()
-    turns = []
-    position = furthest = 0
-    stopConfetti()
+    session = { turns: [], position: 0, furthest: 0 }
     if (clear) loadRows([])
     byId('cards').replaceChildren()
     summary.replaceChildren()
@@ -266,20 +285,20 @@ document.addEventListener('fullscreenchange', () => {
 })
 
 function initialize() {
+  let saved
   try {
-    const saved = JSON.parse(sessionStorage.getItem(storageKey))
-    if (saved) {
-      turns = saved.turns
-      position = saved.position
-      furthest = saved.furthest
-      loadRows(saved.rows)
-      show()
-      return
-    }
+    const raw = sessionStorage.getItem(storageKey)
+    if (raw !== null) saved = restoreDraw(JSON.parse(raw))
   } catch {
-    turns = []
-    position = furthest = 0
+    loadRows([])
+    byId('warning').textContent ||= 'Saved progress could not be restored. Check the households before drawing again.'
+    return
   }
-  loadRows([])
+  if (saved) {
+    const { turns, position, furthest } = saved
+    session = { turns, position, furthest }
+    loadRows(saved.rows)
+    show()
+  } else loadRows([])
 }
-initialize()
+document.addEventListener('DOMContentLoaded', initialize, { once: true })

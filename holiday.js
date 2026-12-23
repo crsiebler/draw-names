@@ -130,6 +130,7 @@ function decorate() {
     motion.setAttribute('aria-pressed', String(enabled))
     motion.title = enabled ? 'Turn off festive animations' : 'Turn on festive animations'
     if (!enabled) {
+      finishReveal()
       stopConfetti()
       document.querySelector('.opening')?.classList.remove('opening')
       document.querySelector('.burst')?.remove()
