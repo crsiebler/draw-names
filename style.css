@@ -4,13 +4,16 @@
   --cream: #fff9eb;
   --ink: #123f30;
   --green: #226347;
-  --red: #b6232c;
+  --red: #8b2437;
+  --red-ink: #ffffff;
+  --neutral-hover: #e4eddf;
   --page: #032f1c;
   --page-ink: #fff9eb;
-  --accent: #ffda8a;
+  --accent: #d4e5d8;
   --action: #ffda8a;
   --action-ink: #123f30;
   --action-hover: #ffe6ad;
+  --action-pressed: #edbd65;
   --edge: #875811;
   --field-border: #687c69;
   --serif: Georgia, "Times New Roman", serif;
@@ -18,10 +21,11 @@
 html[data-appearance=light] {
   --page: #fff9eb;
   --page-ink: #123f30;
-  --accent: #8a2028;
+  --accent: #315342;
   --action: #b6232c;
   --action-ink: #ffffff;
   --action-hover: #981b23;
+  --action-pressed: #7f141d;
   --edge: #70141a;
 }
 html[data-appearance=light] body::before { opacity: .09 }
@@ -88,10 +92,10 @@ header {
 .brand img { width: 35px; transform: rotate(-9deg) }
 nav { gap: 24px; font-size: 15px }
 #appearance { width: 42px; border-radius: 50% }
-#appearance[aria-pressed=true] { color: var(--accent) }
+#appearance[aria-pressed=true] { box-shadow: inset 0 0 0 2px currentColor }
 nav button, .controls button { min-height: 42px }
 @media (hover: hover) and (pointer: fine) {
-  nav button:hover:not(:disabled, [aria-disabled=true]), .controls button:hover:not(:disabled, [aria-disabled=true]) { color: var(--accent); background: #fff9eb1a }
+  nav button:hover:not(:disabled, [aria-disabled=true]), .controls button:hover:not(:disabled, [aria-disabled=true]) { background: color-mix(in srgb, var(--page-ink) 12%, transparent) }
 }
 #fullscreen {
   width: 42px;
@@ -100,7 +104,7 @@ nav button, .controls button { min-height: 42px }
   background: #fff9eb08;
 }
 @media (hover: hover) and (pointer: fine) {
-  #fullscreen:hover:not(:disabled, [aria-disabled=true]) { background: #fff9eb1a }
+  #fullscreen:hover:not(:disabled, [aria-disabled=true]) { background: color-mix(in srgb, var(--page-ink) 12%, transparent) }
 }
 main {
   margin: auto;
@@ -161,7 +165,7 @@ h2 { justify-content: space-between; font: bold 37px/1.16 var(--serif); letter-s
 .paper p, ol { color: #526158; font-size: 16px; line-height: 1.5 }
 .paper p { margin: 10px 0 22px }
 #households { display: grid; gap: 11px }
-.row, #add, .primary { width: 100%; min-height: 52px; border-radius: 11px }
+.row, #add, .primary, .decision { width: 100%; min-height: 52px; border-radius: 11px }
 .row {
   background: #fffefa;
   border: 1px solid var(--field-border);
@@ -180,14 +184,14 @@ h2 { justify-content: space-between; font: bold 37px/1.16 var(--serif); letter-s
   color: var(--ink);
 }
 input::placeholder { color: #5a635a; opacity: 1 }
-.row button, button.dismiss:not(.primary, .text) {
+.row button, button.dismiss:not(.decision, .text) {
   width: 40px;
   height: 40px;
   border-radius: 8px;
 }
 .row button { margin-right: 4px }
 @media (hover: hover) and (pointer: fine) {
-  .row button:hover:not(:disabled, [aria-disabled=true]), button.dismiss:not(.primary, .text):hover:not(:disabled, [aria-disabled=true]) { color: #a71f26; background: #c62d3010 }
+  .row button:hover:not(:disabled, [aria-disabled=true]), button.dismiss:not(.decision, .text):hover:not(:disabled, [aria-disabled=true]) { color: var(--red); background: var(--neutral-hover) }
 }
 #add {
   color: #235d45;
@@ -222,7 +226,24 @@ input::placeholder { color: #5a635a; opacity: 1 }
 @media (hover: hover) and (pointer: fine) {
   .primary:hover:not(:disabled, [aria-disabled=true]) { background: var(--action-hover); box-shadow: 0 3px 0 var(--edge), 0 6px 15px #741d1926 }
 }
-.primary:focus-visible { outline-color: var(--green) }
+.primary:active:not(:disabled, [aria-disabled=true]) {
+  background: var(--action-pressed);
+  box-shadow: inset 0 2px 0 var(--edge);
+}
+.decision {
+  border: 2px solid var(--ink);
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 17px;
+}
+.destructive { color: var(--red-ink); background: var(--red); border-color: var(--red) }
+#stop { color: var(--page-ink) }
+@media (hover: hover) and (pointer: fine) {
+  .decision:hover { background: var(--neutral-hover) }
+  .destructive:hover, #stop:hover { color: var(--red); background: var(--neutral-hover) }
+}
+#stop:focus-visible { outline-color: var(--page-ink) }
+.decision:focus-visible, .primary:focus-visible { outline-color: var(--green) }
 #advance:focus-visible { outline-color: var(--page-ink) }
 .text {
   display: flex;
@@ -241,7 +262,7 @@ input::placeholder { color: #5a635a; opacity: 1 }
 #warning { text-align: center; margin: 25px auto; color: var(--accent) }
 dialog { width: min(92%, 475px); margin: auto }
 dialog::backdrop { background: #001f16bd; backdrop-filter: blur(4px) }
-dialog button.dismiss:not(.primary, .text) { position: absolute; top: 15px; right: 15px }
+dialog button.dismiss:not(.decision, .text) { position: absolute; top: 15px; right: 15px }
 ol { padding-left: 1.25em; margin: 20px 0 26px }
 li { padding-left: 4px; margin-bottom: 12px }
 li::marker, strong { color: var(--ink); font-weight: 700 }
@@ -265,7 +286,7 @@ li::marker, strong { color: var(--ink); font-weight: 700 }
   border-radius: 20px;
   box-shadow: 0 5px 0 #dbc7a4, 0 12px 18px #00170d40;
   background: var(--cream);
-  outline: 1px dashed #d2ad66;
+  outline: 1px dashed #b0baa9;
   outline-offset: -10px;
   padding: 22px;
 }
@@ -305,12 +326,12 @@ li::marker, strong { color: var(--ink); font-weight: 700 }
   top: 50%;
   width: 20px;
   height: 20px;
-  background: #f7b82c;
+  background: #fff9eb;
   clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%);
   animation: star-burst .76s .26s cubic-bezier(.22,.66,.28,1) both;
 }
-.burst i:nth-child(3n + 1) { background: #e84e41 }
-.burst i:nth-child(3n + 2) { background: #29ab87; animation-delay: .32s }
+.burst i:nth-child(3n + 1) { background: #8eb5a2 }
+.burst i:nth-child(3n + 2) { background: #5e9380; animation-delay: .32s }
 .burst i:nth-child(even) { width: 13px; height: 13px }
 #confetti {
   position: fixed;
@@ -321,7 +342,7 @@ li::marker, strong { color: var(--ink); font-weight: 700 }
   pointer-events: none;
 }
 @keyframes gift-glow {
-  30% { background: #ffe096; box-shadow: 0 0 36px #ffd568a3, 0 5px #dbc7a4 }
+  30% { background: #eff8eb; box-shadow: 0 0 36px #cdf9e3a3, 0 5px #dbc7a4 }
 }
 @keyframes open-box {
   18% { transform: rotate(9deg) scale(.97) }
@@ -503,9 +524,9 @@ thead { color: #5a675f; font-size: 14px }
   height: 2.35%;
   transform: translate(-50%, -50%) rotate(15deg);
   border-radius: 60%;
-  background: radial-gradient(ellipse, #fff7eb 2%, #ffb6b6 34%, #ff3030 74%);
-  box-shadow: 0 0 5px 2px #ff1f1f, 0 0 16px 7px #ff1212a6, 0 0 30px 10px #ff282848;
-  animation: color-wheel 12s linear infinite;
+  background: radial-gradient(ellipse, #fff 2%, var(--cream) 34%, #b5dbca 74%);
+  box-shadow: 0 0 5px 2px #faf8db, 0 0 16px 7px #cef2d7a6, 0 0 30px 10px #afe9d248;
+  animation: glow 12s ease-in-out infinite;
 }
 #twinkles i::after {
   content: "";
@@ -515,9 +536,9 @@ thead { color: #5a675f; font-size: 14px }
   clip-path: polygon(50% 0, 56% 42%, 100% 50%, 56% 56%, 50% 100%, 44% 56%, 0 50%, 44% 42%);
   animation: sparkle 5s var(--sparkle) ease-in-out infinite;
 }
-@keyframes color-wheel {
-  from { filter: hue-rotate(0deg) }
-  to { filter: hue-rotate(360deg) }
+@keyframes glow {
+  0%, 100% { opacity: .5 }
+  50% { opacity: 1 }
 }
 @keyframes sparkle {
   0%, 30%, 100% { opacity: 0; transform: scale(.4) rotate(-30deg) }
@@ -563,7 +584,7 @@ thead { color: #5a675f; font-size: 14px }
   #playlist button:hover:not(:disabled, [aria-disabled=true]) { background: #edf1e4 }
 }
 #playlist .selected { background: #e4eddf; border-color: var(--green) }
-#playlist .icon { color: var(--red) }
+#playlist .icon { color: var(--green) }
 #player label { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-size: 15px }
 #player input { accent-color: var(--green); margin: 0 }
 #volume { flex: 1; min-width: 0; height: 32px }
