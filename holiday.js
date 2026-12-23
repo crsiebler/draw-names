@@ -105,7 +105,7 @@ function decorate() {
     const light = document.createElement('i')
     light.style.left = x / 1586 * 100 + '%'
     light.style.top = y / 992 * 100 + '%'
-    // Delay the glow progressively across the strand.
+    // Delay the same color cycle progressively across the strand.
     light.style.animationDelay = (x / 1586 - 1) * 12 + 's'
     light.style.setProperty('--sparkle', -random(0, 5) + 's')
     byId('twinkles').append(light)

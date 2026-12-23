@@ -175,7 +175,7 @@
         <thead><tr><th scope="col">Giver</th><th scope="col">Gives to</th></tr></thead>
         <tbody></tbody>
       </table>
-      <button class="decision" id="restart">Back to setup</button>
+      <button class="primary" id="restart">Back to setup</button>
       <button class="text" id="review">Review last turn</button>
     </section>
     <div class="visually-hidden" role="status" id="announcement"></div>
@@ -190,7 +190,7 @@
     <label class="level">Volume <input id="volume" type="range" min="0" max="100" value="30"></label>
     <label class="repeat"><input id="repeat" type="checkbox">Repeat selected carol</label>
     <p id="music-status" role="status"></p>
-    <button class="decision dismiss">Done</button>
+    <button class="primary dismiss">Done</button>
   </dialog>
   <dialog class="paper" id="instructions" aria-labelledby="how">
     <button class="dismiss" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
@@ -201,12 +201,12 @@
       <li><strong>Start the draw.</strong> Each name goes in the bag three times. We shuffle the order and match everyone in advance. Nobody draws themselves, a housemate or the same person twice.</li>
       <li><strong>Share this screen.</strong> On each turn, reveal three names one at a time. Hand out the gifts, then move to the next giver. Everyone takes one turn.</li>
     </ol>
-    <button class="decision dismiss">Got it</button>
+    <button class="primary dismiss">Got it</button>
   </dialog>
   <dialog class="paper" id="confirm" aria-labelledby="question">
     <h2 id="question">End this draw?</h2>
     <p>You’ll keep the names and households. The current matches will be lost.</p>
-    <button id="end" class="decision destructive">End draw</button>
+    <button id="end" class="primary">End draw</button>
     <button class="text dismiss" autofocus>Cancel</button>
   </dialog>
   <noscript>Enable JavaScript to draw names.</noscript>
