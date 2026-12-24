@@ -24,7 +24,7 @@ html[data-appearance=light] {
   --action-hover: #981b23;
   --edge: #70141a;
 }
-html[data-appearance=light] body::before { opacity: .09 }
+html[data-appearance=light] body::before { opacity: .22 }
 html[data-appearance=light] h1 { text-shadow: none }
 html[data-appearance=light] #fullscreen { border-color: currentColor }
 html {
