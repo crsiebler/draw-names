@@ -1,6 +1,37 @@
 'use strict'
 
 const byId = id => document.getElementById(id)
+function setupAppearance() {
+  const button = byId('appearance')
+  const key = 'three-favorites-appearance'
+  const system = window.matchMedia('(prefers-color-scheme: dark)')
+  let choice
+  try {
+    const saved = localStorage.getItem(key)
+    if (saved === 'light' || saved === 'dark') choice = saved
+  } catch { /* Local files and private sessions may block storage. */ }
+
+  function render() {
+    const dark = choice ? choice === 'dark' : system.matches
+    document.documentElement.dataset.appearance = dark ? 'dark' : 'light'
+    document.querySelector('meta[name="theme-color"]').content =
+      getComputedStyle(document.documentElement).getPropertyValue('--page').trim()
+    button.setAttribute('aria-pressed', String(dark))
+    button.title = dark ? 'Switch to light appearance' : 'Switch to dark appearance'
+  }
+
+  system.addEventListener('change', render)
+  button.addEventListener('click', () => {
+    choice = document.documentElement.dataset.appearance === 'dark' ? 'light' : 'dark'
+    render()
+    try {
+      localStorage.setItem(key, choice)
+    } catch { /* Keep the choice for this page. */ }
+  })
+  render()
+}
+
+setupAppearance()
 const fields = byId('households')
 const advance = byId('advance')
 const storageKey = 'three-favorites-v1'

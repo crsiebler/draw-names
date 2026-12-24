@@ -4,13 +4,15 @@ Open [index.html](index.html) in a browser with JavaScript enabled. Keep the fil
 
 Enter one household per row, using commas between names. Give solo players their own rows. Use unique display names, adding a last initial if needed. The sample group lets you rehearse before entering the real names.
 
-Start the draw, share the tab, and use the red button or press Enter while it has focus. Each giver draws all three names before the next person takes a turn. Previous person lets you review completed turns without changing the matches. The full list is available after the last turn.
+Start the draw, share the tab, and use the draw button or press Enter while it has focus. Each giver draws all three names before the next person takes a turn. Previous person lets you review completed turns without changing the matches. The full list is available after the last turn.
 
 The live tally updates as each name is revealed. **By giver** shows the latest turn first, including partial turns. **By recipient** lists everyone alphabetically with their gift count and who drew them. Reviewing an earlier turn keeps the running totals intact.
 
 The host's browser holds all matches. The site uses session storage to resume after a refresh where available. Keep the tab open through the exchange. The site sends no names to a server.
 
 ## Holiday controls
+
+The half-filled circle switches between cream and evergreen. The page follows the device appearance until you choose one, then remembers it in this browser when storage is available.
 
 The snowflake button toggles festive animations. Snow falls and the lights cycle from left to right. Each newly drawn gift opens with a burst of stars, and the final reveal launches confetti. Reviewing a turn or refreshing the page won’t replay the celebration. With reduced motion enabled, the names appear immediately without the gift effects or confetti, and snow and lights start off.
 
@@ -22,7 +24,7 @@ The browser synthesizes instrumental bell arrangements locally using Web Audio. 
 
 The draw uses a randomized bipartite matching. Each player has three spots on each side, one edge per eligible pair, and no edges within a household. A search can reassign earlier matches to free a recipient slot. Play only starts once all spots are filled. The giving order is shuffled separately. This randomizes the outcome without guaranteeing equal probability for every possible complete matching.
 
-Run `node --test draw.test.js carols.test.js` with a recent Node.js installation to check the rules and audio rendering.
+Run `node --test` with a recent Node.js installation to check the rules, appearance contrast and audio rendering.
 
 ## Search and sharing
 

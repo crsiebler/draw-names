@@ -4,20 +4,39 @@
   --cream: #fff9eb;
   --ink: #123f30;
   --green: #226347;
-  --gold: #ffda8a;
-  --red: #c92e30;
+  --red: #b6232c;
+  --page: #032f1c;
+  --page-ink: #fff9eb;
+  --accent: #ffda8a;
+  --action: #ffda8a;
+  --action-ink: #123f30;
+  --action-hover: #ffe6ad;
+  --edge: #875811;
+  --field-border: #687c69;
   --serif: Georgia, "Times New Roman", serif;
 }
+html[data-appearance=light] {
+  --page: #fff9eb;
+  --page-ink: #123f30;
+  --accent: #8a2028;
+  --action: #b6232c;
+  --action-ink: #ffffff;
+  --action-hover: #981b23;
+  --edge: #70141a;
+}
+html[data-appearance=light] body::before { opacity: .22 }
+html[data-appearance=light] h1 { text-shadow: none }
+html[data-appearance=light] #fullscreen { border-color: currentColor }
 html {
   min-height: 100%;
-  background: #032f1c;
+  background: var(--page);
 }
 body {
   min-height: 100svh;
   margin: 0;
   display: flex;
   flex-direction: column;
-  color: var(--cream);
+  color: var(--page-ink);
   font: 500 16px/1.45 "Avenir Next", "Segoe UI", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -39,7 +58,7 @@ button {
   border: none;
   cursor: pointer;
   font-weight: 650;
-  transition: background .18s, color .18s, box-shadow .18s;
+  transition: box-shadow .18s;
 }
 button:focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
 @media (prefers-reduced-motion: no-preference) {
@@ -68,9 +87,11 @@ header {
 .brand { gap: 11px; font: bold 26px/1 var(--serif); letter-spacing: -.9px }
 .brand img { width: 35px; transform: rotate(-9deg) }
 nav { gap: 24px; font-size: 15px }
+#appearance { width: 42px; border-radius: 50% }
+#appearance[aria-pressed=true] { color: var(--accent) }
 nav button, .controls button { min-height: 42px }
 @media (hover: hover) and (pointer: fine) {
-  nav button:hover:not(:disabled, [aria-disabled=true]), .controls button:hover:not(:disabled, [aria-disabled=true]) { color: var(--gold); background: #fff9eb1a }
+  nav button:hover:not(:disabled, [aria-disabled=true]), .controls button:hover:not(:disabled, [aria-disabled=true]) { color: var(--accent); background: #fff9eb1a }
 }
 #fullscreen {
   width: 42px;
@@ -97,14 +118,14 @@ h1, h2, p { margin: 0 }
 h1 {
   font: 700 clamp(74px, 7.7vw, 105px)/.9 var(--serif);
   letter-spacing: -.06em;
-  color: #fff4d9;
+  color: var(--page-ink);
   text-shadow: 0 4px 1px #082e21;
 }
 h1 span { display: flex; align-items: center; justify-content: center; gap: .24em }
-h1 svg { width: .4em; height: .42em; color: #ffce69 }
+h1 svg { width: .4em; height: .42em; color: var(--accent) }
 h1 svg:last-child { transform: scaleX(-1) }
 .eyebrow {
-  color: var(--gold);
+  color: var(--accent);
   white-space: nowrap;
   font-size: 16px;
   line-height: 1.3;
@@ -119,7 +140,7 @@ h1 svg:last-child { transform: scaleX(-1) }
   content: "";
   width: 54px;
   height: 1px;
-  background: var(--gold);
+  background: var(--accent);
   opacity: .9;
 }
 .elephant {
@@ -143,7 +164,7 @@ h2 { justify-content: space-between; font: bold 37px/1.16 var(--serif); letter-s
 .row, #add, .primary { width: 100%; min-height: 52px; border-radius: 11px }
 .row {
   background: #fffefa;
-  border: 1px solid #d7d3c4;
+  border: 1px solid var(--field-border);
   box-shadow: 0 2px 3px #79531b08;
   padding-left: 16px;
   color: #62806d;
@@ -171,7 +192,7 @@ input::placeholder { color: #5a635a; opacity: 1 }
 #add {
   color: #235d45;
   margin-top: 11px;
-  border: 1.5px dashed #87a08a;
+  border: 1.5px dashed var(--field-border);
   min-height: 47px;
   font-size: 15px;
 }
@@ -190,18 +211,19 @@ input::placeholder { color: #5a635a; opacity: 1 }
 #error { color: #a62023; font-size: 15px; font-weight: 600; margin: 0 0 15px; overflow-wrap: anywhere }
 .primary {
   gap: 13px;
-  background: var(--red);
-  color: white;
+  border: 1px solid var(--edge);
+  background: var(--action);
+  color: var(--action-ink);
   font-size: 18px;
   font-weight: 700;
   min-height: 56px;
-  box-shadow: 0 3px 0 #982026;
+  box-shadow: 0 3px 0 var(--edge);
 }
 @media (hover: hover) and (pointer: fine) {
-  .primary:hover:not(:disabled, [aria-disabled=true]) { background: #b91e26; box-shadow: 0 3px 0 #81191e, 0 6px 15px #741d1926 }
+  .primary:hover:not(:disabled, [aria-disabled=true]) { background: var(--action-hover); box-shadow: 0 3px 0 var(--edge), 0 6px 15px #741d1926 }
 }
 .primary:focus-visible { outline-color: var(--green) }
-#advance:focus-visible { outline-color: var(--cream) }
+#advance:focus-visible { outline-color: var(--page-ink) }
 .text {
   display: flex;
   margin: 15px auto -4px;
@@ -216,7 +238,7 @@ input::placeholder { color: #5a635a; opacity: 1 }
 @media (hover: hover) and (pointer: fine) {
   .text:hover:not(:disabled, [aria-disabled=true]) { background: #edf1e4; color: #092c1d }
 }
-#warning { text-align: center; margin: 25px auto; color: var(--gold) }
+#warning { text-align: center; margin: 25px auto; color: var(--accent) }
 dialog { width: min(92%, 475px); margin: auto }
 dialog::backdrop { background: #001f16bd; backdrop-filter: blur(4px) }
 dialog button.dismiss:not(.primary, .text) { position: absolute; top: 15px; right: 15px }
@@ -517,7 +539,7 @@ thead { color: #5a675f; font-size: 14px }
 }
 #motion { width: 42px; border-radius: 50% }
 #motion .icon { width: 24px; height: 24px }
-#motion[aria-pressed=true], #music.playing { color: var(--gold) }
+#motion[aria-pressed=true], #music.playing { color: var(--accent) }
 #motion[aria-pressed=false] { opacity: .75 }
 #music.playing::after {
   content: "";
@@ -532,7 +554,7 @@ thead { color: #5a675f; font-size: 14px }
 #playlist button {
   background: #fffefa;
   border-radius: 12px;
-  border: 1px solid #d7d3c4;
+  border: 1px solid var(--field-border);
   padding: 14px 16px;
   justify-content: start;
   text-align: left;
@@ -551,14 +573,18 @@ thead { color: #5a675f; font-size: 14px }
   #twinkles { width: auto; aspect-ratio: 1586 / 992; height: 100%; left: 50%; right: auto; transform: translateX(-50%) }
   #snow i:nth-child(even), #music span, #rules span { display: none }
   nav { gap: 5px }
-  nav button, #motion { width: 34px; position: relative }
+  nav button, #motion, #appearance { width: 34px; position: relative }
   nav button .icon { width: 20px; height: 20px }
   #music.playing::after { position: absolute; right: 0; top: 8px }
   #music-title { font-size: 26px }
 }
+@media (min-width: 601px) and (max-width: 760px) {
+  nav { gap: 10px }
+  #music span { display: none }
+}
 @media (max-width: 360px) {
   .brand { font-size: 17px }
-  .brand img { width: 22px }
+  .brand img { display: none }
   nav { gap: 1px }
 }
 @media (prefers-reduced-motion: reduce) {
